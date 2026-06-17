@@ -15,6 +15,14 @@ app.use(cors());
 
 initializeDatabase();
 
+
+
+app.get("/", (req, res) => {
+  res.json({
+    message: "Backend Running",
+  });
+});
+
 app.get("/events", async (req, res) => {
   try {
     const events = await Event.find();
@@ -45,10 +53,12 @@ app.get(
   }
 );
 
-const PORT = 3000;
 
-app.listen(PORT, () => {
-  console.log(
-    `Server running on port ${PORT}`
-  );
-});
+module.exports = app;
+// const PORT = 3000;
+
+// app.listen(PORT, () => {
+//   console.log(
+//     `Server running on port ${PORT}`
+//   );
+// });
