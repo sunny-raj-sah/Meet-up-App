@@ -18,7 +18,7 @@ const Home = () => {
 
   useEffect(() => {
     fetch(
-      "http://localhost:3000/events"
+      "https://meet-up-app-cjoj.vercel.app/events"
     )
       .then((res) => res.json())
       .then((data) =>
